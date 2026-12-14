@@ -111,6 +111,7 @@ export interface FullGameSaveState {
 }
 
 export interface GameEvents {
+  [key: string]: any;
   // Milestones 1–4: Player, World, Farming, Economy & Building
   'player:locomotionChanged': { state: LocomotionState; speed: number };
   'player:upperBodyChanged': { state: UpperBodyState; itemName: string | null };
@@ -188,7 +189,7 @@ export interface GameEvents {
 
 type Listener<T> = (payload: T) => void;
 
-export class EventBus<TEvents extends Record<string, unknown> = GameEvents> {
+export class EventBus<TEvents extends Record<string, any> = GameEvents> {
   private listeners = new Map<keyof TEvents, Set<Listener<unknown>>>();
 
   public on<K extends keyof TEvents>(event: K, listener: Listener<TEvents[K]>): () => void {

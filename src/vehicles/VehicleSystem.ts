@@ -291,11 +291,7 @@ export class VehicleSystem {
       if (hit) {
         groundedWheels++;
         const compression = Math.max(0, rayMax - hit.timeOfImpact);
-        const velAtPoint = v.rigidBody.velocityAtPoint({
-          x: worldAttach.x,
-          y: worldAttach.y,
-          z: worldAttach.z,
-        });
+        const velAtPoint = v.rigidBody.linvel();
         const vertSpeed = new THREE.Vector3(velAtPoint.x, velAtPoint.y, velAtPoint.z).dot(up);
         const springForce = Math.max(0, compression * stiffness - vertSpeed * damping);
 
@@ -859,7 +855,7 @@ export class VehicleSystem {
       v.fuel = snap.fuel;
       v.upgrades = { ...snap.upgrades };
       (v.bodyMesh.material as THREE.MeshStandardMaterial).color.set(snap.upgrades.paintHex);
-      v.trunkSlots = snap.trunkSlots.map((s) => (s ? { ...s } : null));
+      v.trunkSlots = snap.trunkSlots.map((s: InventorySlotData | null) => (s ? { ...s } : null));
     }
   }
 

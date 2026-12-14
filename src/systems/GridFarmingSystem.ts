@@ -344,8 +344,9 @@ export class GridFarmingSystem {
     for (let s = 0; s < 3; s++) {
       this.cropStageInstanced[s].count = stageCounts[s];
       this.cropStageInstanced[s].instanceMatrix.needsUpdate = true;
-      if (this.cropStageInstanced[s].instanceColor) {
-        this.cropStageInstanced[s].instanceColor.needsUpdate = true;
+      const ic = this.cropStageInstanced[s].instanceColor;
+      if (ic) {
+        ic.needsUpdate = true;
       }
     }
   }

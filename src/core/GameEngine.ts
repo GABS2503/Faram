@@ -3,7 +3,6 @@ import RAPIER from '@dimforge/rapier3d-compat';
 import { AudioVfxSystem } from './AudioVfxSystem';
 import { EventBus, type GameEvents } from './EventBus';
 import { GameLoop } from './GameLoop';
-import { GameConfig } from '../data/GameConfig';
 import { getItemDef } from '../data/ItemRegistry';
 import { createEnvironmentUniforms } from '../shaders/StylizedShaders';
 import { FarmWorld } from '../world/FarmWorld';
@@ -43,7 +42,6 @@ export class GameEngine {
   private interactor!: InteractionRaycaster;
   private stats!: SurvivalStatsSystem;
 
-  private creatorUI!: CharacterCreatorUI;
   private hud!: SurvivalHUD;
   private inventoryUI!: InventoryUI;
   private buildUI!: BuildModeUI;
@@ -144,7 +142,7 @@ export class GameEngine {
     this.hud = new SurvivalHUD(this.uiRoot, this.events, () =>
       this.lightingSystem.cycleWeather()
     );
-    this.creatorUI = new CharacterCreatorUI(
+    new CharacterCreatorUI(
       this.uiRoot,
       this.events,
       this.player.getCharacter().getCustomization()

@@ -277,7 +277,7 @@ export class PlayerController {
       const wantsSprint =
         (this.keys.has('ShiftLeft') || this.keys.has('ShiftRight')) && !this.isFatigued;
 
-      let speed = GameConfig.player.jogSpeed;
+      let speed: number = GameConfig.player.jogSpeed;
       nextState = 'Jog';
 
       if (wantsWalk) {
