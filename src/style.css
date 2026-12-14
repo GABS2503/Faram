@@ -1,0 +1,287 @@
+/* Milestone 3 & 4: Gold Pill, Hotbar, Backpack/Chest Modal, Build Mode */
+.gold-pill {
+  position: absolute;
+  top: 158px;
+  right: 20px;
+  background: var(--bg-panel);
+  border: 1px solid var(--accent-gold);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--accent-gold);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+.hotbar-dock {
+  position: absolute;
+  bottom: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-soft);
+  padding: 8px;
+  border-radius: var(--radius-lg);
+  pointer-events: auto;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+}
+
+.inv-slot {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: rgba(18, 24, 20, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.15s ease;
+}
+
+.inv-slot:hover {
+  border-color: var(--accent-gold);
+}
+
+.inv-slot.selected {
+  border: 2px solid var(--accent-leaf);
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(123, 201, 111, 0.35);
+}
+
+.inv-slot.drag-over {
+  border-color: #ffffff;
+  background: rgba(123, 201, 111, 0.25);
+}
+
+.slot-hotkey {
+  position: absolute;
+  top: 3px;
+  left: 5px;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.slot-icon {
+  font-size: 22px;
+}
+
+.slot-qty {
+  position: absolute;
+  bottom: 3px;
+  right: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 1px 2px #000;
+}
+
+.inv-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 14, 12, 0.68);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  z-index: 26;
+}
+
+.inv-modal.hidden {
+  display: none;
+}
+
+.inv-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+}
+
+.inv-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.inv-header-row h3 {
+  font-size: 16px;
+  color: var(--accent-gold);
+}
+
+.inv-header-row small {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.inv-grid-10 {
+  display: grid;
+  grid-template-columns: repeat(10, 48px);
+  gap: 6px;
+}
+
+.chest-name-input {
+  background: rgba(15, 20, 17, 0.8);
+  border: 1px solid var(--border-soft);
+  color: var(--text-main);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-weight: 700;
+}
+
+.shipping-banner {
+  background: rgba(242, 193, 78, 0.14);
+  border: 1px solid var(--accent-gold);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.item-tooltip {
+  position: fixed;
+  width: 230px;
+  background: rgba(16, 20, 18, 0.96);
+  border: 1px solid var(--accent-gold);
+  border-radius: 10px;
+  padding: 10px 12px;
+  pointer-events: none;
+  z-index: 40;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+
+.item-tooltip.hidden {
+  display: none;
+}
+
+.tt-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.tt-cat {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent-leaf);
+  margin: 2px 0 6px;
+}
+
+.tt-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.tt-meta {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-gold);
+}
+
+/* Build & Decorate Mode Dock */
+.build-dock {
+  position: absolute;
+  bottom: 118px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(880px, 94vw);
+  background: var(--bg-panel);
+  border: 1px solid var(--accent-leaf);
+  border-radius: var(--radius-lg);
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: auto;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+.build-dock.hidden {
+  display: none;
+}
+
+.build-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--accent-leaf);
+}
+
+.build-header span {
+  color: var(--text-muted);
+}
+
+.build-items-row,
+.build-room-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.build-item-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  color: var(--text-main);
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  gap: 6px;
+}
+
+.build-item-btn:hover {
+  border-color: var(--accent-leaf);
+}
+
+.room-style-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.room-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-gold);
+}
+
+.style-select {
+  background: rgba(15, 20, 17, 0.85);
+  color: var(--text-main);
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-size: 12px;
+}
+
+.toast-banner {
+  position: fixed;
+  top: 86px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-panel);
+  border: 1px solid var(--accent-leaf);
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  z-index: 35;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
